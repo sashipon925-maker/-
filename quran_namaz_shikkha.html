@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b684b">
+<title>কুরআন ও নামাজ শিক্ষা</title>
+<style>
+:root{--green:#0b684b;--bg:#f3f7f4;--ink:#17231d;--muted:#607168;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:var(--green);color:white;padding:22px 16px;text-align:center}header h1{margin:0 0 5px;font-size:24px}header p{margin:0;font-size:14px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#e4eee8;position:sticky;top:0;z-index:3}
+nav button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:white;font-size:14px;white-space:nowrap}
+nav button{background:white;color:var(--green);font-weight:600}nav button.active{background:var(--green);color:white}
+main{max-width:850px;margin:auto;padding:14px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #1231}
+h2{font-size:20px;margin:5px 0 12px}.muted,.hint{color:var(--muted);font-size:13px}
+select,input{padding:11px;border:1px solid #cbd8d0;border-radius:9px;font:inherit;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.ar{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:29px;line-height:1.9;text-align:right;direction:rtl}
+.translation{font-size:16px;line-height:1.8;margin-top:7px}.ayah{border-bottom:1px solid #e5ece7;padding:13px 0}
+.lettergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.letter{font:32px serif;background:#fff;border:1px solid #d5e1d9;border-radius:10px;padding:12px;color:#135d45}
+button:disabled{opacity:.5}.dua{padding:12px 0;border-bottom:1px solid #e5ece7}.dua .ar{font-size:26px}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><h1>📖 কুরআন ও নামাজ শিক্ষা</h1><p>৩০ পারা • আরবি হরফ • কণ্ঠে পড়া • নামাজ • দোয়া-দরুদ</p></header>
+<nav>
+<button class="active" data-tab="quran">৩০ পারা কুরআন</button><button data-tab="letters">আরবি হরফ</button><button data-tab="voice">ভয়েস</button><button data-tab="namaz">নামাজ শিক্ষা</button><button data-tab="dua">দোয়া ও দরুদ</button>
+</nav>
+<main>
+<section id="quran" class="panel active">
+<div class="card"><h2>৩০ পারা বাংলা অর্থসহ</h2><div class="row"><label>পারা নির্বাচন<br><select id="juz"></select></label><button class="btn" id="load">পারা খুলুন</button></div><p class="hint">কুরআনের আরবি ও বাংলা অনুবাদ ইন্টারনেট থেকে লোড হবে।</p><div id="status" class="muted">পারা নির্বাচন করে “পারা খুলুন” চাপুন।</div></div>
+<div class="card"><div class="row"><button class="btn" id="readAll">এই পারা শুনুন</button><button class="btn" id="stopRead">শোনা বন্ধ</button></div><div id="verses"></div></div>
+</section>
+<section id="letters" class="panel">
+<div class="card"><h2>আরবি আলিফ থেকে ইয়া</h2><p>যে কোনো হরফে চাপ দিলে উচ্চারণ শোনাবে। (ডিভাইসে আরবি ভয়েস থাকলে উচ্চারণ আরও ভালো হবে।)</p><div class="lettergrid" id="lettergrid"></div></div>
+</section>
+<section id="voice" class="panel">
+<div class="card"><h2>কণ্ঠ দিয়ে বলুন</h2><p>মাইক্রোফোনে চাপ দিয়ে বাংলায় বলুন—যেমন “পারা এক খুলুন”, “নামাজ শিক্ষা”, “দোয়া দেখাও”। ব্রাউজার সমর্থন করলে লেখা দেখাবে।</p><button class="btn" id="mic">🎙️ কথা বলুন</button> <button class="btn" id="speakStop">ভয়েস বন্ধ</button><p id="heard" aria-live="polite" class="translation">আপনার কথা এখানে দেখা যাবে।</p><p class="hint">মাইক্রোফোন ব্যবহারে অনুমতি দিতে হবে। Chrome-এ সাধারণত ভালো কাজ করে।</p></div>
+</section>
+<section id="namaz" class="panel">
+<div class="card"><h2>নামাজ শিক্ষা (সংক্ষিপ্ত নির্দেশিকা)</h2>
+<p><b>১. প্রস্তুতি:</b> অজু করুন, শরীর-কাপড়-জায়গা পাক রাখুন, কিবলামুখী দাঁড়ান এবং ওয়াক্ত হয়েছে নিশ্চিত করুন।</p>
+<p><b>২. নিয়ত:</b> মনে মনে কোন ওয়াক্তের কত রাকাত নামাজ পড়ছেন তা স্থির করুন। মুখে নির্দিষ্ট বাক্য বলা আবশ্যক নয়।</p>
+<p><b>৩. তাকবির:</b> “আল্লাহু আকবার” বলে নামাজ শুরু করুন। এরপর সানা, আউযুবিল্লাহ, বিসমিল্লাহ, সূরা ফাতিহা ও অন্য সূরা/আয়াত পড়ুন।</p>
+<p><b>৪. রুকু:</b> “আল্লাহু আকবার” বলে রুকুতে যান; স্থির হয়ে “সুবহানা রব্বিয়াল আযীম” পড়ুন।</p>
+<p><b>৫. সিজদা:</b> উঠে দাঁড়িয়ে, তারপর তাকবির বলে সিজদা করুন; “সুবহানা রব্বিয়াল আ‘লা” পড়ুন। দুই সিজদার মাঝে বসে আবার দ্বিতীয় সিজদা করুন।</p>
+<p><b>৬. পরের রাকাত:</b> একইভাবে রাকাত সম্পন্ন করুন। শেষ বৈঠকে আত্তাহিয়্যাতু, দরুদে ইবরাহিম ও দোয়া মাসুরা পড়ে ডানে-বামে সালাম ফেরান।</p>
+<p class="hint">এটি প্রাথমিক সারাংশ। রাকাতসংখ্যা, সুন্নত-ওয়াজিব ও কিছু পদ্ধতিতে মাজহাবভেদে পার্থক্য আছে। নির্ভুলভাবে শিখতে স্থানীয় বিশ্বস্ত আলেম/ইমামের কাছে হাতে-কলমে শিখুন।</p></div>
+</section>
+<section id="dua" class="panel"><div class="card"><h2>দোয়া ও দরুদ</h2>
+<div class="dua"><b>তাসবিহে রুকু</b><div class="ar">سُبْحَانَ رَبِّيَ الْعَظِيمِ</div><p>উচ্চারণ: সুবহানা রব্বিয়াল আযীম।</p><button class="btn say" data-ar="سُبْحَانَ رَبِّيَ الْعَظِيمِ">শুনুন</button></div>
+<div class="dua"><b>তাসবিহে সিজদা</b><div class="ar">سُبْحَانَ رَبِّيَ الْأَعْلَى</div><p>উচ্চারণ: সুবহানা রব্বিয়াল আ‘লা।</p><button class="btn say" data-ar="سُبْحَانَ رَبِّيَ الْأَعْلَى">শুনুন</button></div>
+<div class="dua"><b>দরুদে ইবরাহিম (প্রচলিত পাঠ)</b><div class="ar">اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ</div><button class="btn say" data-ar="اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ">শুনুন</button></div>
+<div class="dua"><b>রব্বানা আতিনা</b><div class="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p>অর্থ: হে আমাদের রব, দুনিয়ায় কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আগুনের শাস্তি থেকে রক্ষা করুন।</p><button class="btn say" data-ar="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ">শুনুন</button></div>
+</div></section>
+</main><footer>শিক্ষার সহায়ক অ্যাপ • কুরআনের অনুবাদ ও অডিও ব্যবহারে ইন্টারনেট প্রয়োজন</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+const juz=document.getElementById('juz');for(let i=1;i<=30;i++){let o=document.createElement('option');o.value=i;o.textContent='পারা '+i;juz.append(o)}
+const statusEl=document.getElementById('status'), verses=document.getElementById('verses');let current=[];
+async function loadJuz(){let n=juz.value;statusEl.textContent='লোড হচ্ছে…';verses.innerHTML='';try{let [a,b]=await Promise.all([fetch(`https://api.alquran.cloud/v1/juz/${n}/quran-uthmani`).then(r=>r.json()),fetch(`https://api.alquran.cloud/v1/juz/${n}/bn.bengali`).then(r=>r.json())]);if(a.code!==200||b.code!==200)throw Error('ডেটা পাওয়া যায়নি');let ar=a.data.ayahs,bn=b.data.ayahs;current=ar.map((x,i)=>({ar:x.text,bn:bn[i]?.text||'',s:x.surah?.englishName||'',no:x.numberInSurah}));statusEl.textContent=`পারা ${n} • ${current.length}টি আয়াত`;current.forEach((v,i)=>{let d=document.createElement('div');d.className='ayah';d.innerHTML=`<div class="muted">আয়াত ${i+1} • ${v.s} (${v.no})</div><div class="ar"></div><div class="translation"></div><button class="btn">🔊 শুনুন</button>`;d.querySelector('.ar').textContent=v.ar;d.querySelector('.translation').textContent=v.bn;d.querySelector('button').onclick=()=>playAyah(ar[i].number);verses.append(d)});}catch(e){statusEl.textContent='লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';}}
+document.getElementById('load').onclick=loadJuz;
+function playAyah(num){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('');fetch(`https://api.alquran.cloud/v1/ayah/${num}/ar.alafasy`).then(r=>r.json()).then(j=>{let au=new Audio(j.data.audio);au.play()}).catch(()=>say('تعذر تشغيل التلاوة'))}
+document.getElementById('readAll').onclick=()=>{if(!current.length)return;let i=0;function next(){if(i>=current.length)return;let n=i++;fetch(`https://api.alquran.cloud/v1/ayah/${n+1}/ar.alafasy`).then(r=>r.json()).then(j=>{let a=new Audio(j.data.audio);a.onended=next;a.play()}).catch(next)}next()};
+document.getElementById('stopRead').onclick=()=>{speechSynthesis.cancel();};
+function say(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}
+const letters=['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي','ء','ة'];
+letters.forEach(l=>{let b=document.createElement('button');b.className='letter';b.textContent=l;b.onclick=()=>say(l);document.getElementById('lettergrid').append(b)});
+document.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(b.dataset.ar));
+document.getElementById('speakStop').onclick=()=>speechSynthesis.cancel();
+const mic=document.getElementById('mic'),heard=document.getElementById('heard');const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){mic.disabled=true;heard.textContent='এই ব্রাউজারে ভয়েস ইনপুট সমর্থিত নয়। Chrome ব্যবহার করে দেখুন।';}else{let rec=new SR();rec.lang='bn-BD';rec.interimResults=false;rec.onresult=e=>{let t=e.results[0][0].transcript;heard.textContent='আপনি বলেছেন: '+t;let m=t.replace(/\s/g,'');let match=m.match(/পারা(এক|১|একটি|দুই|২|তিন|৩|চার|৪|পাঁচ|৫|ছয়|৬|সাত|৭|আট|৮|নয়|৯|দশ|১০)/);if(match){let map={'এক':1,'১':1,'একটি':1,'দুই':2,'২':2,'তিন':3,'৩':3,'চার':4,'৪':4,'পাঁচ':5,'৫':5,'ছয়':6,'৬':6,'সাত':7,'৭':7,'আট':8,'৮':8,'নয়':9,'৯':9,'দশ':10};let k=match[1];if(map[k]){juz.value=map[k];loadJuz();document.querySelector('[data-tab="quran"]').click();}}else if(t.includes('নামাজ'))document.querySelector('[data-tab="namaz"]').click();else if(t.includes('দোয়া')||t.includes('দরুদ'))document.querySelector('[data-tab="dua"]').click();};rec.onerror=()=>heard.textContent='ভয়েস শনাক্ত করা যায়নি। আবার চেষ্টা করুন।';mic.onclick=()=>rec.start();}
+</script></body></html>
